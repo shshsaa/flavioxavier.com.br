@@ -476,3 +476,19 @@ h1,h2,h3{margin:0;font-weight:900;text-wrap:balance}
 @media(max-width:900px){.lupa{grid-template-columns:minmax(0,1fr)}.traduz .grande{max-width:none}}
 @media(max-width:700px){.dias{grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}.dias li{padding:3px 4px;font-size:10.5px}.dias .aviso::after{inset:-7px -8px}.cal-leg{grid-template-columns:minmax(0,1fr)}.recorte blockquote{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.dias li,.dias .aviso::after,.recorte::before,.recorte .risco{transition:none}}
+
+/* ===== Revisão 4: sigilo, menos repetição de endereço e de marca ===== */
+.sigilo .regras p{max-width:30ch}
+.sigilo .excecao{font:400 15px/1.6 var(--mono);color:var(--nevoa);max-width:70ch;margin:34px 0 0}
+.sigilo .excecao .fonte{font-size:1em}
+.final .sig{position:relative;font:400 15.5px/1.6 var(--mono);color:var(--papel);max-width:46ch;margin:26px 0 0;padding-left:40px}
+.final .sig img{position:absolute;left:0;top:1px;width:28px;height:auto}
+.final .sig a{color:var(--papel);text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.final .sig a:hover{color:var(--nevoa)}
+.rodape .grade{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr)}
+.rodape .base-links{display:flex;gap:24px}
+@media(max-width:1000px){.rodape .grade{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.rodape .grade{grid-template-columns:minmax(0,1fr)}}
+.secao.sigilo,.sigilo+.secao{padding-top:clamp(64px,8vw,120px)}
+.home .cab .marca{transition:opacity .35s,visibility .35s}
+.home .cab:not(.com-marca) .marca{opacity:0;visibility:hidden}
