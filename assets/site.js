@@ -28,7 +28,7 @@
     new IntersectionObserver(([e]) => zap.classList.toggle('ver', !e.isIntersecting)).observe(pedido);
   } else if (zap) { zap.classList.add('ver'); }
 
-  const marcas = document.querySelectorAll('.mc, .pedido .visto, .traco, .doc, .linha');
+  const marcas = document.querySelectorAll('.mc, .pedido .visto, .traco, .doc, .linha, .recorte, .cal');
   const h1 = document.querySelector('.abre h1');
   if (cab && h1 && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => cab.classList.toggle('com-marca', !e.isIntersecting)).observe(h1);
   if ('IntersectionObserver' in window) {
