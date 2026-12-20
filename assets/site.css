@@ -582,7 +582,7 @@ h1,h2,h3{margin:0;font-weight:900;text-wrap:balance}
 
 /* ===== Revisão 6: páginas de área com o advogado na abertura (19/12/2026) ===== */
 .ab-area{padding:clamp(40px,5vw,72px) 0 clamp(48px,5vw,80px)}
-.ab-grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(34vw,440px));grid-template-areas:"trilha foto" "h1 foto" "lede foto" "acoes foto" "quem foto";grid-template-rows:auto auto auto auto 1fr;column-gap:clamp(40px,6vw,96px);align-items:start}
+.ab-grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(34vw,440px));grid-template-areas:"trilha foto" "h1 foto" "urg foto" "lede foto" "acoes foto" "quem foto";grid-template-rows:auto auto auto auto auto 1fr;column-gap:clamp(40px,6vw,96px);align-items:start}
 .ab-grade .trilha{grid-area:trilha}
 .ab-grade .t1{grid-area:h1;font-size:clamp(52px,6.2vw,100px);max-width:16ch}
 .ab-grade .lede{grid-area:lede;margin-top:30px}
@@ -596,7 +596,7 @@ h1,h2,h3{margin:0;font-weight:900;text-wrap:balance}
 .ab-quem .q-dado{font:400 15px/1.5 var(--mono);color:var(--grafite)}
 .ab-quem .q-nome+.q-dado{margin-top:6px}
 @media(max-width:860px){
- .ab-grade{grid-template-columns:clamp(104px,20vw,168px) minmax(0,1fr);grid-template-areas:"trilha trilha" "h1 h1" "foto quem" "lede lede" "acoes acoes";grid-template-rows:none;column-gap:20px}
+ .ab-grade{grid-template-columns:clamp(104px,20vw,168px) minmax(0,1fr);grid-template-areas:"trilha trilha" "h1 h1" "urg urg" "foto quem" "lede lede" "acoes acoes";grid-template-rows:none;column-gap:20px}
  .ab-grade .t1{font-size:clamp(46px,9vw,76px)}
  .ab-foto{min-height:0;aspect-ratio:4/5;align-self:center;margin-top:30px}
  .ab-quem{align-self:center;margin-top:30px;padding-top:0;border-top:0;display:block}
@@ -657,3 +657,6 @@ h1,h2,h3{margin:0;font-weight:900;text-wrap:balance}
  .sit{grid-template-columns:minmax(0,1fr)}
  .sit li,.sit li:nth-child(n){border-right:0;padding:24px 0 26px}
 }
+
+.ab-urg{grid-area:urg;margin:28px 0 0;padding:12px 18px;border-left:3px solid var(--caneta);background:#fff;font-weight:600;font-size:17px;line-height:1.45;max-width:44ch}
+@media(max-width:860px){.ab-urg{margin-top:24px;font-size:16px}}
