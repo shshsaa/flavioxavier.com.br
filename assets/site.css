@@ -639,24 +639,52 @@ h1,h2,h3{margin:0;font-weight:900;text-wrap:balance}
  .cred>div:last-child{border-bottom:0}
 }
 
-/* situações em blocos, no desenho das áreas da página inicial */
+/* situações em blocos, no desenho das áreas da página inicial; cada bloco abre o WhatsApp */
 .sit{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--tinta)}
-.sit li{padding:32px clamp(22px,2.6vw,34px) 34px;border-bottom:1px solid var(--fio);border-right:1px solid var(--fio)}
+.sit li{border-bottom:1px solid var(--fio);border-right:1px solid var(--fio)}
 .sit li:nth-child(3n){border-right:0}
-.sit li:nth-child(3n+1){padding-left:0}
+.sit a{display:flex;flex-direction:column;height:100%;padding:32px clamp(22px,2.6vw,34px) 30px;text-decoration:none;color:inherit;transition:background-color .3s}
+.sit li:nth-child(3n+1) a{padding-left:0}
+.sit a:hover{background:#fff}
+.sit li:nth-child(3n+1) a:hover{padding-left:clamp(12px,1.4vw,18px);transition:background-color .3s,padding .3s}
 .sit h3{font-weight:900;font-stretch:70%;font-size:clamp(26px,2.3vw,32px);line-height:1.02;letter-spacing:-.005em;margin:0 0 12px}
-.sit p{margin:0;font-size:17px;color:var(--grafite);max-width:34ch}
+.sit p{margin:0 0 20px;font-size:17px;color:var(--grafite);max-width:34ch}
+.sit .falar{margin-top:auto;align-self:flex-start;font:700 14px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding-bottom:7px;background:url(img/sublinhado.webp) no-repeat 0 100%/0 4px;transition:background-size .45s}
+.sit a:hover .falar,.sit a:focus-visible .falar{background-size:100% 4px}
 @media(max-width:960px){
  .sit{grid-template-columns:repeat(2,minmax(0,1fr))}
- .sit li,.sit li:nth-child(3n+1){padding-left:clamp(18px,3vw,28px)}
  .sit li:nth-child(3n){border-right:1px solid var(--fio)}
  .sit li:nth-child(2n){border-right:0}
- .sit li:nth-child(2n+1){padding-left:0}
+ .sit li a,.sit li:nth-child(3n+1) a{padding-left:clamp(18px,3vw,28px)}
+ .sit li:nth-child(2n+1) a{padding-left:0}
 }
 @media(max-width:600px){
  .sit{grid-template-columns:minmax(0,1fr)}
- .sit li,.sit li:nth-child(n){border-right:0;padding:24px 0 26px}
+ .sit li,.sit li:nth-child(n){border-right:0}
+ .sit li a,.sit li:nth-child(n) a{padding:24px 0 24px}
+ .sit a:hover,.sit li:nth-child(n) a:hover{background:none;padding-left:0}
 }
+.outras h3{font-size:clamp(24px,2vw,28px)}
+.outras p{font-size:16px;margin-bottom:0}
+
+/* primeiras horas (criminal) */
+.agora{background:#fff;border-top:1px solid var(--fio);border-bottom:1px solid var(--fio)}
+.agora+.secao{padding-top:clamp(64px,8vw,120px)}
+.agora .passos{grid-template-columns:repeat(4,minmax(0,1fr))}
+.agora .passos .n{font-size:72px;color:var(--caneta)}
+.agora .acoes{margin-top:44px;animation:none}
+@media(max-width:960px){.agora .passos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.agora .passos{grid-template-columns:minmax(0,1fr)}.agora .passos .n{font-size:56px}}
+
+/* o caminho do caso */
+.fases{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,5vw,72px);border-top:1px solid var(--tinta)}
+.fases li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:0 20px;padding:30px 0 32px;border-bottom:1px solid var(--fio)}
+.fases .n{font-weight:900;font-stretch:62%;font-size:64px;line-height:.82}
+.fases h3{font-weight:800;font-stretch:85%;font-size:24px;line-height:1.15;margin:2px 0 10px}
+.fases p{margin:0;font-size:17px;color:var(--grafite)}
+.fases .fonte{display:block;margin-top:10px;font-size:14px}
+@media(max-width:760px){.fases{grid-template-columns:minmax(0,1fr)}.fases li{grid-template-columns:52px minmax(0,1fr)}.fases .n{font-size:52px}}
 
 .ab-urg{grid-area:urg;margin:28px 0 0;padding:12px 18px;border-left:3px solid var(--caneta);background:#fff;font-weight:600;font-size:17px;line-height:1.45;max-width:44ch}
 @media(max-width:860px){.ab-urg{margin-top:24px;font-size:16px}}
+.secao.tinta+.secao{padding-top:clamp(64px,8vw,120px)}
