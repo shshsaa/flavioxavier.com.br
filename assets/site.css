@@ -579,3 +579,81 @@ h1,h2,h3{margin:0;font-weight:900;text-wrap:balance}
  .nav .nav-contato a{font:400 18px/1.4 var(--sans);font-stretch:100%;padding:4px 0;background-image:none;color:var(--papel)}
  .nav .nav-contato span{font:700 14px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase}
 }
+
+/* ===== Revisão 6: páginas de área com o advogado na abertura (19/12/2026) ===== */
+.ab-area{padding:clamp(40px,5vw,72px) 0 clamp(48px,5vw,80px)}
+.ab-grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(34vw,440px));grid-template-areas:"trilha foto" "h1 foto" "lede foto" "acoes foto" "quem foto";grid-template-rows:auto auto auto auto 1fr;column-gap:clamp(40px,6vw,96px);align-items:start}
+.ab-grade .trilha{grid-area:trilha}
+.ab-grade .t1{grid-area:h1;font-size:clamp(52px,6.2vw,100px);max-width:16ch}
+.ab-grade .lede{grid-area:lede;margin-top:30px}
+.ab-grade .acoes{grid-area:acoes;margin-top:34px}
+.ab-foto{grid-area:foto;margin:0;align-self:stretch;position:relative;background:#3e4c57;min-height:420px;overflow:hidden}
+.ab-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 16%}
+.ab-quem{grid-area:quem;align-self:end;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:22px;margin-top:48px;padding-top:24px;border-top:1px solid var(--fio)}
+.ab-quem .rub{grid-row:1 / span 2;width:96px;height:auto;align-self:center;opacity:.9}
+.ab-quem p{margin:0}
+.ab-quem .q-nome{font:500 21px/1.2 var(--serif);letter-spacing:.2em;text-transform:uppercase}
+.ab-quem .q-dado{font:400 15px/1.5 var(--mono);color:var(--grafite)}
+.ab-quem .q-nome+.q-dado{margin-top:6px}
+@media(max-width:860px){
+ .ab-grade{grid-template-columns:clamp(104px,20vw,168px) minmax(0,1fr);grid-template-areas:"trilha trilha" "h1 h1" "foto quem" "lede lede" "acoes acoes";grid-template-rows:none;column-gap:20px}
+ .ab-grade .t1{font-size:clamp(46px,9vw,76px)}
+ .ab-foto{min-height:0;aspect-ratio:4/5;align-self:center;margin-top:30px}
+ .ab-quem{align-self:center;margin-top:30px;padding-top:0;border-top:0;display:block}
+ .ab-quem .rub{display:none}
+ .ab-quem .q-nome{font-size:clamp(16px,3.4vw,21px);letter-spacing:.16em}
+ .ab-quem .q-dado{font-size:14px;margin-top:4px}
+ .ab-grade .lede{margin-top:28px}
+}
+@media(max-width:420px){.ab-quem .q-nome{letter-spacing:.12em}}
+
+/* faixa de credenciais */
+.cred-faixa{padding:0 0 clamp(16px,2vw,32px)}
+.cred{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--tinta);border-bottom:1px solid var(--fio)}
+.cred>div{padding:24px clamp(18px,2vw,28px) 26px;border-right:1px solid var(--fio)}
+.cred>div:first-child{padding-left:0}
+.cred>div:last-child{border-right:0}
+.cred dt{font:700 14px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--grafite);margin-bottom:12px}
+.cred dd{margin:0;display:flex;flex-direction:column;gap:4px}
+.cred b{margin-bottom:4px}
+.cred b{font-weight:900;font-stretch:70%;font-size:clamp(24px,2vw,30px);line-height:1.05}
+.cred span,.cred a{font-size:15.5px;line-height:1.45;color:var(--grafite)}
+.cred a{align-self:flex-start;text-decoration:underline;text-decoration-color:var(--nevoa);text-underline-offset:3px;min-height:24px}
+.cred a:hover{color:var(--caneta);text-decoration-color:currentColor}
+@media(max-width:960px){
+ .cred{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cred>div{padding-left:0}
+ .cred>div:nth-child(2n){border-right:0;padding-left:clamp(18px,3vw,28px)}
+ .cred>div:nth-child(-n+2){border-bottom:1px solid var(--fio)}
+}
+@media(max-width:520px){
+ .cred>div{padding:18px 14px 20px 0}
+ .cred>div:nth-child(2n){padding-left:14px;padding-right:0}
+ .cred dt{font-size:14px;letter-spacing:.08em;margin-bottom:10px}
+ .cred b{font-size:22px}
+ .cred span,.cred a{font-size:15px}
+}
+@media(max-width:340px){
+ .cred{grid-template-columns:minmax(0,1fr)}
+ .cred>div,.cred>div:nth-child(2n){border-right:0;padding:18px 0 20px;border-bottom:1px solid var(--fio)}
+ .cred>div:last-child{border-bottom:0}
+}
+
+/* situações em blocos, no desenho das áreas da página inicial */
+.sit{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--tinta)}
+.sit li{padding:32px clamp(22px,2.6vw,34px) 34px;border-bottom:1px solid var(--fio);border-right:1px solid var(--fio)}
+.sit li:nth-child(3n){border-right:0}
+.sit li:nth-child(3n+1){padding-left:0}
+.sit h3{font-weight:900;font-stretch:70%;font-size:clamp(26px,2.3vw,32px);line-height:1.02;letter-spacing:-.005em;margin:0 0 12px}
+.sit p{margin:0;font-size:17px;color:var(--grafite);max-width:34ch}
+@media(max-width:960px){
+ .sit{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sit li,.sit li:nth-child(3n+1){padding-left:clamp(18px,3vw,28px)}
+ .sit li:nth-child(3n){border-right:1px solid var(--fio)}
+ .sit li:nth-child(2n){border-right:0}
+ .sit li:nth-child(2n+1){padding-left:0}
+}
+@media(max-width:600px){
+ .sit{grid-template-columns:minmax(0,1fr)}
+ .sit li,.sit li:nth-child(n){border-right:0;padding:24px 0 26px}
+}
